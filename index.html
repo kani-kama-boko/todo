@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="var(--primary)"/>
+            <path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1>TODO</h1>
+        </div>
+      </div>
+      <button class="theme-btn" id="theme-btn" aria-label="テーマ切替">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <section class="input-card" aria-label="タスク入力">
+        <div class="input-row">
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="新しいタスクを入力… (Enterで追加)"
+            autocomplete="off"
+            maxlength="200"
+            aria-label="タスク名"
+          />
+          <button class="add-btn" id="add-btn" aria-label="追加">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            追加
+          </button>
+        </div>
+        <div class="input-meta">
+          <div class="priority-group" role="group" aria-label="優先度">
+            <span class="meta-label">優先度</span>
+            <div class="priority-pills">
+              <label class="pill pill-low">
+                <input type="radio" name="priority" value="low" /> 低
+              </label>
+              <label class="pill pill-medium active-pill">
+                <input type="radio" name="priority" value="medium" checked /> 中
+              </label>
+              <label class="pill pill-high">
+                <input type="radio" name="priority" value="high" /> 高
+              </label>
+            </div>
+          </div>
+          <div class="date-group">
+            <span class="meta-label">期限</span>
+            <input type="date" id="due-date" class="date-input" aria-label="期限日" />
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="フィルター・統計">
+        <nav class="filter-tabs" aria-label="フィルター">
+          <button class="tab active" data-filter="all">すべて</button>
+          <button class="tab" data-filter="active">未完了</button>
+          <button class="tab" data-filter="completed">完了済み</button>
+        </nav>
+        <div class="stats-row">
+          <span class="count" id="todo-count" aria-live="polite"></span>
+          <button class="clear-btn" id="clear-btn" style="display:none">完了済みを削除</button>
+        </div>
+      </section>
+
+      <section class="list-section" aria-label="タスク一覧">
+        <ul class="todo-list" id="todo-list" role="list" aria-label="タスク"></ul>
+        <div class="empty-state" id="empty-state" role="status" style="display:none">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" stroke="var(--border)" stroke-width="2"/>
+            <path d="M20 32l8 8 16-16" stroke="var(--border)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p id="empty-message">タスクはありません</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
